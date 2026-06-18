@@ -123,12 +123,12 @@ Add screenshots here:
 
 ## 👨‍💻 Author
 
-Saurabh Gupta
+Saurabh Kumar Gupta
 
-Java Full Stack Developer
+Fresher Java Full Stack Developer
 
 ## 📧 Contact
 
-LinkedIn: Add your LinkedIn profile link
+LinkedIn: https://www.linkedin.com/in/mrsaurabhgupta/
 
-GitHub: Add your GitHub profile link
+GitHub: https://github.com/mrsaurabh07

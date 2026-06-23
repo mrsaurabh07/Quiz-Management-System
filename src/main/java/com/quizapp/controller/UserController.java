@@ -15,8 +15,21 @@ public class UserController {
     @GetMapping("/profile/{id}")
     public User getProfile(@PathVariable Long id) {
 
-        return userRepository
-                .findById(id)
-                .orElseThrow();
+        return userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
+    @PutMapping("/profile/{id}")
+    public User updateProfile(
+            @PathVariable Long id,
+            @RequestBody User updatedUser) {
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setUserName(updatedUser.getUserName());
+        user.setEmail(updatedUser.getEmail());
+
+        return userRepository.save(user);
     }
 }

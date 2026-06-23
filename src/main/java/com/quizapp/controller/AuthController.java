@@ -5,9 +5,12 @@ import com.quizapp.dto.LoginRequest;
 import com.quizapp.dto.RegisterRequest;
 import com.quizapp.entity.User;
 import com.quizapp.repository.UserRepository;
+import com.quizapp.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -17,8 +20,10 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
+    private final JwtService jwtService;
+
     @PostMapping("/login")
-    public AuthResponse login(@RequestBody LoginRequest request) {
+    public AuthResponse login(@Valid @RequestBody LoginRequest request) {
 
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -30,8 +35,17 @@ public class AuthController {
             throw new RuntimeException("Invalid password");
         }
 
+//        return new AuthResponse(
+//                "ok",
+//                user.getId(),
+//                user.getUserName(),
+//                user.getRole()
+//        );
+
+        String token = jwtService.generateToken(user.getEmail());
+
         return new AuthResponse(
-                "ok",
+                token,
                 user.getId(),
                 user.getUserName(),
                 user.getRole()
@@ -40,12 +54,11 @@ public class AuthController {
 
 
     @PostMapping("/register")
-public String register(@RequestBody RegisterRequest request) {
+public String register(@Valid @RequestBody RegisterRequest request) {
 
-    if (userRepository.findByEmail(request.getEmail()).isPresent()) {
-        return "Email already exists";
-    }
-
+    if(userRepository.findByEmail(request.getEmail()).isPresent()){
+    throw new RuntimeException("Email already registered");
+}
     User user = new User();
 
     user.setUserName(request.getUsername());

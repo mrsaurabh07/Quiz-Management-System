@@ -3,19 +3,42 @@ import api from "./api";
 
 function Profile() {
 
-  const [user, setUser] = useState(null);
+  const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("");
+
+  const userId = localStorage.getItem("userId");
 
   useEffect(() => {
-    const id = localStorage.getItem("userId");
 
-    api.get(`/api/users/profile/${id}`)
-      .then((res) => setUser(res.data))
-      .catch((err) => console.log(err));
-  }, []);
+    api.get(`/api/users/profile/${userId}`)
+      .then((res) => {
+        setUserName(res.data.userName);
+        setEmail(res.data.email);
+        setRole(res.data.role);
+      })
+      .catch(console.log);
 
-  if (!user) {
-    return <h3>Loading...</h3>;
-  }
+  }, [userId]);
+
+  const updateProfile = async () => {
+
+    try {
+
+      await api.put(`/api/users/profile/${userId}`, {
+        userName,
+        email
+      });
+
+      localStorage.setItem("userName", userName);
+
+      alert("Profile Updated Successfully");
+
+    } catch (err) {
+      console.log(err);
+      alert("Update Failed");
+    }
+  };
 
   return (
     <div className="container mt-5">
@@ -26,11 +49,33 @@ function Profile() {
 
         <hr />
 
-        <h5>Name: {user.userName}</h5>
+        <label>Name</label>
+        <input
+          className="form-control mb-3"
+          value={userName}
+          onChange={(e) => setUserName(e.target.value)}
+        />
 
-        <h5>Email: {user.email}</h5>
+        <label>Email</label>
+        <input
+          className="form-control mb-3"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-        <h5>Role: {user.role}</h5>
+        <label>Role</label>
+        <input
+          className="form-control mb-3"
+          value={role}
+          disabled
+        />
+
+        <button
+          className="btn btn-success"
+          onClick={updateProfile}
+        >
+          Update Profile
+        </button>
 
       </div>
 

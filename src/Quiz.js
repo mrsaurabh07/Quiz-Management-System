@@ -15,6 +15,7 @@ const [cameraOn, setCameraOn] = useState(false);
 
 const [fullscreenStarted, setFullscreenStarted] = useState(false);
 
+
 const user = {
 id: Number(localStorage.getItem("userId"))
 };
@@ -235,6 +236,73 @@ setAnswers((prev) => ({
 
 };
 
+
+
+// new   
+
+useEffect(() => {
+
+  const handleBlur = () => {
+
+    setWarnings(prev => {
+
+      const count = prev + 1;
+
+      toast.warning(`Warning ${count}/3 - Window focus lost`);
+
+      if (count >= 3) {
+        toast.error("Quiz Auto Submitted");
+        submitQuiz();
+      }
+
+      return count;
+    });
+
+  };
+
+  window.addEventListener("blur", handleBlur);
+
+  return () =>
+    window.removeEventListener("blur", handleBlur);
+
+}, [submitQuiz]);
+
+useEffect(() => {
+
+  const disableRightClick = (e) => {
+    e.preventDefault();
+  };
+
+  document.addEventListener(
+    "contextmenu",
+    disableRightClick
+  );
+
+  return () =>
+    document.removeEventListener(
+      "contextmenu",
+      disableRightClick
+    );
+
+}, []);
+
+
+useEffect(() => {
+
+  const preventCopy = (e) => {
+    e.preventDefault();
+  };
+
+  document.addEventListener("copy", preventCopy);
+  document.addEventListener("paste", preventCopy);
+
+  return () => {
+    document.removeEventListener("copy", preventCopy);
+    document.removeEventListener("paste", preventCopy);
+  };
+
+}, []);
+
 if (!quizId) return <h3>Please select quiz</h3>;
 
 if (questions.length === 0)
@@ -247,6 +315,8 @@ const progress =
 
 const minutes = Math.floor(timeLeft / 60);
 const seconds = timeLeft % 60;
+
+
 
 return ( <div className="container mt-5">
 

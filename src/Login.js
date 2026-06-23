@@ -6,7 +6,19 @@ function Login({ onLogin, onRegister }) {
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
 
-const handleLogin = async () => {
+// const handleLogin = async () => {
+  const handleLogin = async () => {
+
+  if (!email.trim()) {
+    alert("Email is required");
+    return;
+  }
+
+  if (!password.trim()) {
+    alert("Password is required");
+    return;
+  }
+
 try {
 
 

@@ -6,8 +6,29 @@ function Register({ onBack }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // const register = async () => {
+  //   try {
+
   const register = async () => {
-    try {
+
+  if (!userName.trim()) {
+    alert("Username is required");
+    return;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(email)) {
+    alert("Enter a valid email");
+    return;
+  }
+
+  if (password.length < 6) {
+    alert("Password must be at least 6 characters");
+    return;
+  }
+
+  try {
       await api.post("/api/auth/register", {
         username: userName,
         email,

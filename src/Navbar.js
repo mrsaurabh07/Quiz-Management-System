@@ -57,6 +57,13 @@ function Navbar({ setPage }) {
         )}
 
         <button
+  className="btn btn-primary me-2"
+  onClick={() => setPage("profile")}
+>
+  Profile
+</button>
+
+        <button
           className="btn btn-danger"
           onClick={() => {
             localStorage.clear();
